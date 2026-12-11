@@ -1,16 +1,28 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="tr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أطلس ديجيتال — مواقع وهوية بصرية للمطاعم والمقاهي</title>
-<meta name="description" content="أطلس ديجيتال استوديو ويب وهوية بصرية. بنصمّم مواقع وشعارات وتصاميم إعلانية للمطاعم والمقاهي ولكل مين بدّه صفحة ويب، من الفكرة لحدّ ما ينزل الموقع.">
+<title>Atlas Dijital — Restoran ve kafeler için web sitesi ve görsel kimlik</title>
+<meta name="description" content="Atlas Dijital bir web ve marka stüdyosu. Restoranlar, kafeler ve web sayfası isteyen herkes için site, logo ve reklam tasarımı yapıyoruz; fikirden yayındaki siteye kadar.">
 <meta name="theme-color" content="#0B1426">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230B1426'/%3E%3Cpath d='M20 6l3.5 14L20 34l-3.5-14z' fill='%23D9AE45'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* اللغة قبل أول رسم: ?lang= ثم آخر اختيار، والأساسي تركي */
+(function(){
+  var d = document.documentElement, ok = {tr:1, ar:1, en:1}, l = 'tr';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var s = localStorage.getItem('atlas-lang');
+    if (ok[q]) l = q; else if (ok[s]) l = s;
+  } catch (e) {}
+  d.lang = l; d.dir = l === 'ar' ? 'rtl' : 'ltr';
+  d.classList.add('js');
+})();
+</script>
 <style>
 /* ============ Tokens ============ */
 :root{
@@ -18,10 +30,10 @@
   --navy-900:#0B1426;   /* الأزرق الغامق: الخلفية */
   --navy-800:#111E36;
   --navy-700:#1A2B4A;
-  --sky-300:#9CC3EE;    /* الأزرق الفاتح: نصوص ثانوية وخطوط */
+  --sky-300:#9CC3EE;    /* الأزرق الفاتح: تمييز ونصوص ثانوية */
   --sky-200:#C9DEF5;
   --paper:#F5F2EB;      /* الأبيض الخفيف */
-  --paper-ink:#5B6578;  /* نص ثانوي فوق الأبيض */
+  --paper-ink:#5B6578;
   --gold:#D9AE45;       /* الذهبي: للأزرار المهمة فقط */
   --gold-hover:#E6BF5C;
   --line-dark:rgba(156,195,238,.16);
@@ -31,16 +43,17 @@
   --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px; --s6:48px;
   --s8:64px; --s10:80px; --s12:96px; --s16:128px;
 
-  /* Type scale: كل ارتفاع سطر من مضاعفات 8 */
+  /* Type scale (Latin: TR / EN). كل ارتفاع سطر من مضاعفات 8 */
   --t-sm:15px;  --l-sm:24px;
   --t-md:18px;  --l-md:32px;
-  --t-lg:22px;  --l-lg:40px;
-  --t-xl:32px;  --l-xl:48px;
-  --t-2xl:40px; --l-2xl:64px;
-  --t-hero:44px;--l-hero:72px;
+  --t-lg:22px;  --l-lg:32px;
+  --t-xl:28px;  --l-xl:40px;
+  --t-2xl:36px; --l-2xl:48px;
+  --t-hero:40px;--l-hero:48px;
 
-  --font-display:"Amiri", "Times New Roman", serif;
-  --font-body:"IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --w-display:600;
 
   --radius:16px;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -48,6 +61,23 @@
 }
 @media (min-width:900px){
   :root{
+    --t-xl:32px;  --l-xl:40px;
+    --t-2xl:48px; --l-2xl:56px;
+    --t-hero:64px;--l-hero:72px;
+  }
+}
+/* العربي: خط وسلّم خاص، Amiri بده سطور أعلى */
+html[lang="ar"]{
+  --font-display:"Amiri", "Times New Roman", serif;
+  --font-body:"IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --w-display:700;
+  --t-lg:22px;  --l-lg:40px;
+  --t-xl:32px;  --l-xl:48px;
+  --t-2xl:40px; --l-2xl:64px;
+  --t-hero:44px;--l-hero:72px;
+}
+@media (min-width:900px){
+  html[lang="ar"]{
     --t-xl:36px;  --l-xl:56px;
     --t-2xl:52px; --l-2xl:80px;
     --t-hero:72px;--l-hero:112px;
@@ -81,12 +111,12 @@ img,svg{display:block}
 .skip{position:absolute;inset-inline-start:var(--s2);top:-80px;padding:var(--s1) var(--s2);background:var(--paper);color:var(--navy-900);border-radius:8px;z-index:20}
 .skip:focus{top:var(--s2)}
 
-.display{font-family:var(--font-display);font-weight:700}
+.display{font-family:var(--font-display);font-weight:var(--w-display)}
 .eyebrow{
   display:flex;align-items:center;gap:var(--s2);
   font-size:var(--t-sm);line-height:var(--l-sm);font-weight:500;color:var(--sky-300);
 }
-.eyebrow::before{content:"";width:var(--s4);height:1px;background:currentColor;opacity:.7}
+.eyebrow::before{content:"";width:var(--s4);height:1px;background:currentColor;opacity:.7;flex:none}
 
 /* ============ Buttons ============ */
 .btn{
@@ -106,22 +136,44 @@ img,svg{display:block}
 
 /* ============ Header ============ */
 .site-header{position:absolute;inset-inline:0;top:0;z-index:10}
-.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:var(--s12)}
-.brand{display:flex;align-items:center;gap:var(--s2);text-decoration:none}
-.brand-mark{width:40px;height:40px;color:var(--gold)}
-.brand-name{display:flex;flex-direction:column}
-.brand-name b{font-family:var(--font-display);font-size:var(--t-lg);line-height:var(--l-sm);font-weight:700}
-.brand-name span{font-size:13px;line-height:16px;color:var(--sky-300)}
-.nav{display:none;gap:var(--s4);align-items:center}
+.site-header .wrap{display:flex;align-items:center;gap:var(--s2);height:var(--s12)}
+.brand{display:flex;align-items:center;gap:var(--s2);text-decoration:none;margin-inline-end:auto;flex:none}
+.brand-mark{width:40px;height:40px;color:var(--gold);flex:none}
+.brand-name{display:flex;flex-direction:column;min-width:0}
+.brand-name b{font-family:var(--font-display);font-size:var(--t-lg);line-height:var(--l-sm);font-weight:var(--w-display);white-space:nowrap}
+.brand-name span{font-size:13px;line-height:16px;color:var(--sky-300);white-space:nowrap}
+.nav{display:none;gap:var(--s4);align-items:center;margin-inline-end:var(--s2)}
 .nav a{font-size:var(--t-sm);line-height:var(--l-sm);text-decoration:none;color:var(--sky-200);padding-block:var(--s1)}
 .nav a:hover{color:var(--paper)}
-@media (min-width:900px){.nav{display:flex}}
+@media (min-width:1000px){.nav{display:flex}}
+
+/* مبدّل اللغة */
+.lang{display:flex;padding:4px;gap:4px;border:1px solid var(--line-dark);border-radius:999px}
+.lang button{
+  min-width:40px;height:40px;padding:0 var(--s1);border:0;border-radius:999px;
+  background:transparent;color:var(--sky-200);cursor:pointer;
+  font:500 13px/16px "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif;
+  transition:background-color .2s var(--ease), color .2s var(--ease);
+}
+.lang button:hover{color:var(--paper)}
+.lang button[aria-pressed="true"]{background:var(--navy-700);color:var(--paper)}
+.lang button[lang="ar"]{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:15px}
+@media (max-width:599px){
+  .header-wa{display:none}
+  .brand{gap:var(--s1)}
+  .brand-name span{display:none}
+}
 
 /* ============ Hero ============ */
 .hero{
   position:relative;overflow:hidden;
   padding-top:calc(var(--s12) + var(--s6));
   padding-bottom:var(--s12);
+  background:
+    radial-gradient(60% 70% at 80% 40%, rgba(156,195,238,.10), transparent 70%),
+    var(--navy-900);
+}
+html[dir="rtl"] .hero{
   background:
     radial-gradient(60% 70% at 20% 40%, rgba(156,195,238,.10), transparent 70%),
     var(--navy-900);
@@ -131,18 +183,11 @@ img,svg{display:block}
   .hero{padding-top:calc(var(--s12) + var(--s10));padding-bottom:var(--s16)}
   .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8)}
 }
-.hero h1{
-  margin-top:var(--s3);
-  font-size:var(--t-hero);line-height:var(--l-hero);
-}
+.hero h1{margin-top:var(--s3);font-size:var(--t-hero);line-height:var(--l-hero)}
 .hero h1 em{font-style:normal;color:var(--sky-300)}
-.hero .lead{
-  margin-top:var(--s3);max-width:34em;
-  color:var(--sky-200);
-}
+.hero .lead{margin-top:var(--s3);max-width:34em;color:var(--sky-200)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
 @media (max-width:599px){.hero-actions .btn{flex:1 1 100%}}
-.hero-note{margin-top:var(--s3);font-size:var(--t-sm);line-height:var(--l-sm);color:var(--sky-300)}
 
 /* التذكرة: طلب نموذجي */
 .ticket-stage{position:relative;display:flex;justify-content:center;padding-block:var(--s3)}
@@ -155,14 +200,10 @@ img,svg{display:block}
   border-radius:var(--s1) var(--s1) 0 0;
   filter:drop-shadow(0 24px 32px rgba(0,0,0,.45));
   /* حافة سفلية مسنّنة مثل ورق الطابعة */
-  -webkit-mask:
-    radial-gradient(8px at 50% 100%, transparent 98%, #000) 0 0/16px 100%;
-          mask:
-    radial-gradient(8px at 50% 100%, transparent 98%, #000) 0 0/16px 100%;
+  -webkit-mask:radial-gradient(8px at 50% 100%, transparent 98%, #000) 0 0/16px 100%;
+          mask:radial-gradient(8px at 50% 100%, transparent 98%, #000) 0 0/16px 100%;
 }
-.ticket-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2)}
-.ticket-head b{font-family:var(--font-display);font-size:var(--t-lg);line-height:var(--l-sm)}
-.ticket-head span{font-size:var(--t-sm);line-height:var(--l-sm);color:var(--paper-ink)}
+.ticket-head b{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--t-lg);line-height:var(--l-sm)}
 .ticket-meta{margin-top:var(--s1);font-size:var(--t-sm);line-height:var(--l-sm);color:var(--paper-ink)}
 .ticket hr{border:0;border-top:2px dashed var(--line-light);margin:var(--s3) 0}
 .ticket li{display:flex;gap:var(--s2);align-items:flex-start;font-size:var(--t-md);line-height:var(--l-md)}
@@ -174,8 +215,8 @@ img,svg{display:block}
   position:absolute;inset-inline-end:-32px;top:-40px;
   width:112px;height:112px;border-radius:50%;
   display:grid;place-items:center;text-align:center;
-  border:2px solid var(--gold);color:#9A7418;background:rgba(245,242,235,.92);
-  font-family:var(--font-display);font-weight:700;font-size:var(--t-md);line-height:var(--l-sm);
+  border:2px solid var(--gold);color:#8A6814;background:var(--paper);
+  font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--t-md);line-height:var(--l-sm);
   transform:rotate(12deg);
 }
 .stamp::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(217,174,69,.6)}
@@ -187,26 +228,26 @@ img,svg{display:block}
 /* ============ Sections ============ */
 .section{padding-block:var(--s12)}
 @media (min-width:900px){.section{padding-block:var(--s16)}}
-.section-head{display:grid;gap:var(--s2);max-width:640px}
+.section-head{display:grid;gap:var(--s2);max-width:680px}
 .section-head h2{font-size:var(--t-2xl);line-height:var(--l-2xl)}
 .section-head p{color:var(--sky-200)}
 
-/* شو بنقدم */
+/* Services */
 .offer{background:var(--paper);color:var(--navy-900)}
 .offer .eyebrow{color:var(--navy-700)}
 .offer .section-head p{color:var(--paper-ink)}
 .offer-list{margin-top:var(--s8);border-top:1px solid var(--line-light)}
 .offer-item{
-  display:grid;gap:var(--s2) var(--s2);grid-template-columns:var(--s6) minmax(0,1fr);align-items:center;
+  display:grid;gap:var(--s2);grid-template-columns:var(--s6) minmax(0,1fr);align-items:center;
   padding-block:var(--s5);border-bottom:1px solid var(--line-light);
 }
+@media (max-width:899px){.offer-item p,.offer-item .tags{grid-column:1 / -1}}
 @media (min-width:900px){
   .offer-item{grid-template-columns:var(--s8) minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:var(--s4);align-items:start;padding-block:var(--s6)}
 }
-@media (max-width:899px){.offer-item p,.offer-item .tags{grid-column:1 / -1}}
 .offer-icon{width:var(--s6);height:var(--s6);border-radius:50%;display:grid;place-items:center;background:var(--navy-900);color:var(--sky-300)}
 .offer-icon svg{width:24px;height:24px}
-.offer-item h3{font-family:var(--font-display);font-weight:700;font-size:var(--t-xl);line-height:var(--l-xl)}
+.offer-item h3{font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--t-xl);line-height:var(--l-xl)}
 .offer-item p{color:var(--paper-ink)}
 .tags{display:flex;flex-wrap:wrap;gap:var(--s1)}
 .tags li{
@@ -214,14 +255,12 @@ img,svg{display:block}
   padding:var(--s1) var(--s2);border-radius:999px;
   border:1px solid var(--line-light);color:var(--navy-700);background:#fff;
 }
-@media (min-width:900px){.tags{justify-content:flex-start;padding-top:var(--s1)}}
+@media (min-width:900px){.tags{padding-top:var(--s1)}}
 
-/* كيف بنشتغل */
+/* Process */
 .process{background:var(--navy-800)}
 .steps{margin-top:var(--s8);display:grid;gap:var(--s5);counter-reset:step}
-@media (min-width:900px){
-  .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
-}
+@media (min-width:900px){.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}}
 .step{position:relative;padding-inline-start:var(--s8)}
 .step::after{content:"";position:absolute;inset-inline-start:23px;top:var(--s6);bottom:calc(-1 * var(--s5));width:1px;background:var(--line-dark)}
 .step:last-child::after{display:none}
@@ -230,22 +269,22 @@ img,svg{display:block}
   .step::after{display:none}
 }
 .step::before{
-  counter-increment:step;content:counter(step, arabic-indic);
+  counter-increment:step;content:counter(step);
   position:absolute;top:0;inset-inline-start:0;
   width:var(--s6);height:var(--s6);border-radius:50%;
   display:grid;place-items:center;
   background:var(--navy-800);border:1px solid var(--sky-300);color:var(--sky-200);
   font-family:var(--font-display);font-size:var(--t-lg);line-height:1;
 }
-.step h3{margin-top:var(--s1);font-family:var(--font-display);font-weight:700;font-size:var(--t-lg);line-height:var(--l-lg)}
+html[lang="ar"] .step::before{content:counter(step, arabic-indic)}
+.step h3{margin-top:var(--s1);font-family:var(--font-display);font-weight:var(--w-display);font-size:var(--t-lg);line-height:var(--l-lg)}
 .step p{margin-top:var(--s1);color:var(--sky-200)}
-
 @media (min-width:900px){
   .step::before{top:-24px}
   .step h3{margin-top:var(--s3)}
 }
 
-/* الزر الأخير */
+/* Final CTA */
 .cta{position:relative;overflow:hidden;text-align:center}
 .cta .rings{opacity:.14;width:720px;height:720px}
 .cta-inner{position:relative;display:grid;justify-items:center;gap:var(--s3);max-width:720px;margin-inline:auto}
@@ -272,9 +311,9 @@ img,svg{display:block}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">انتقل للمحتوى</a>
+<a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
 
-<!-- رموز SVG مشتركة -->
+<!-- Shared SVG symbols -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.6 19L4 19.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -287,17 +326,22 @@ img,svg{display:block}
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="أطلس ديجيتال، الصفحة الرئيسية">
+    <a class="brand" href="#top" data-i18n-attr="aria-label:brandLabel" aria-label="Atlas Dijital, ana sayfa">
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 6l3.5 14L20 34l-3.5-14z" fill="currentColor"/><circle cx="20" cy="20" r="2" fill="#0B1426"/></svg>
-      <span class="brand-name"><b>أطلس ديجيتال</b><span lang="tr" dir="ltr">Atlas Dijital</span></span>
+      <span class="brand-name"><b data-i18n="brandName">Atlas Dijital</b><span data-i18n="brandSub">Web &amp; Marka Stüdyosu</span></span>
     </a>
-    <nav class="nav" aria-label="القائمة الرئيسية">
-      <a href="#offer">شو بنقدم</a>
-      <a href="#process">كيف بنشتغل</a>
-      <a href="#contact">تواصل</a>
+    <nav class="nav" data-i18n-attr="aria-label:navLabel" aria-label="Ana menü">
+      <a href="#offer" data-i18n="navOffer">Hizmetler</a>
+      <a href="#process" data-i18n="navProcess">Nasıl çalışırız</a>
+      <a href="#contact" data-i18n="navContact">İletişim</a>
     </nav>
-    <a class="btn btn-quiet btn-sm" href="https://wa.me/905526353785" target="_blank" rel="noopener">
-      <svg aria-hidden="true"><use href="#i-chat"/></svg>واتساب
+    <div class="lang" role="group" data-i18n-attr="aria-label:langLabel" aria-label="Dil">
+      <button type="button" data-lang="tr" lang="tr" aria-pressed="true" title="Türkçe">TR</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false" title="العربية">ع</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
+    <a class="btn btn-quiet btn-sm header-wa" href="https://wa.me/905526353785" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="headerWa">WhatsApp</span>
     </a>
   </div>
 </header>
@@ -307,114 +351,114 @@ img,svg{display:block}
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow reveal">استوديو ويب وهوية بصرية للمطاعم والمقاهي</p>
-        <h1 id="hero-title" class="display reveal" style="--d:80ms">واجهة محلّك،<br><em>على شاشة كل زبون.</em></h1>
-        <p class="lead reveal" style="--d:160ms">زبونك بيدوّر عليك على الموبايل قبل ما يوصل الباب. بنصمّملك موقع وهوية بيعرّفوا بمكانك ومنيوك، وبيوصّلوه فيك بكبسة زر.</p>
+        <p class="eyebrow reveal" data-i18n="heroEyebrow">Restoran ve kafeler için web ve marka stüdyosu</p>
+        <h1 id="hero-title" class="display reveal" style="--d:80ms" data-i18n="heroTitle">Mekânınızın vitrini,<br><em>her müşterinin ekranında.</em></h1>
+        <p class="lead reveal" style="--d:160ms" data-i18n="heroLead">Müşteriniz kapınıza gelmeden önce sizi telefonunda arıyor. Mekânınızı ve menünüzü tanıtan, müşteriyi tek dokunuşla size ulaştıran bir site ve kimlik tasarlıyoruz.</p>
         <div class="hero-actions reveal" style="--d:240ms">
           <a class="btn btn-primary" href="https://wa.me/905526353785" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-chat"/></svg>احكِ معنا على واتساب
+            <svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="heroCta">WhatsApp'tan yazın</span>
           </a>
-          <a class="btn btn-quiet" href="#offer">شو بنقدم</a>
+          <a class="btn btn-quiet" href="#offer" data-i18n="heroSecondary">Neler sunuyoruz</a>
         </div>
       </div>
 
-      <div class="ticket-stage" aria-label="مثال على طلب موقع لمطعم أو مقهى">
+      <div class="ticket-stage" role="img" data-i18n-attr="aria-label:ticketLabel" aria-label="Bir restoran veya kafe sitesi için örnek sipariş">
         <svg class="rings" aria-hidden="true"><use href="#i-rings"/></svg>
         <div class="ticket-wrap reveal" style="--d:200ms">
-        <article class="ticket">
-          <div class="ticket-head"><b>طلب جديد</b></div>
-          <p class="ticket-meta">الطاولة: مشروعك · طلب نموذجي</p>
-          <hr>
-          <ul>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>صفحة رئيسية بتعرّف بالمكان</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>منيو واضح على الموبايل</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>زر واتساب للحجز والطلب</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>موقعك على الخريطة</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>شعار وألوان خاصّة فيك</li>
-          </ul>
-          <hr>
-          <p class="ticket-foot"><b>ملاحظة:</b> من الفكرة لحدّ ما ينزل الموقع، كلّه من عنّا.</p>
-        </article>
-        <div class="stamp" aria-hidden="true">جاهز<br>للتقديم</div>
+          <article class="ticket">
+            <div class="ticket-head"><b data-i18n="ticketHead">Yeni sipariş</b></div>
+            <p class="ticket-meta" data-i18n="ticketMeta">Masa: projeniz · örnek sipariş</p>
+            <hr>
+            <ul>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ticket1">Mekânı tanıtan ana sayfa</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ticket2">Mobilde net bir menü</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ticket3">Rezervasyon ve sipariş için WhatsApp butonu</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ticket4">Haritada konumunuz</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ticket5">Size özel logo ve renkler</span></li>
+            </ul>
+            <hr>
+            <p class="ticket-foot" data-i18n="ticketFoot"><b>Not:</b> Fikirden yayındaki siteye, hepsi bizden.</p>
+          </article>
+          <div class="stamp" aria-hidden="true" data-i18n="stamp">Servise<br>hazır</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. شو بنقدم -->
+  <!-- 2. Services -->
   <section class="section offer" id="offer" aria-labelledby="offer-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow reveal">شو بنقدم</p>
-        <h2 id="offer-title" class="display reveal" style="--d:80ms">كل اللي بيحتاجه مكانك ليبيّن أونلاين</h2>
-        <p class="reveal" style="--d:160ms">تلات خدمات بتكمّل بعض، بتاخدها مع بعض أو كل وحدة لحالها.</p>
+        <p class="eyebrow reveal" data-i18n="offerEyebrow">Neler sunuyoruz</p>
+        <h2 id="offer-title" class="display reveal" style="--d:80ms" data-i18n="offerTitle">Mekânınızın internette görünmesi için gereken her şey</h2>
+        <p class="reveal" style="--d:160ms" data-i18n="offerLead">Birbirini tamamlayan üç hizmet. İsterseniz birlikte, isterseniz tek tek.</p>
       </div>
 
       <ol class="offer-list">
         <li class="offer-item reveal">
           <span class="offer-icon" aria-hidden="true"><svg><use href="#i-web"/></svg></span>
-          <h3>مواقع وصفحات ويب</h3>
-          <p>موقع كامل لمطعمك أو مقهاك، أو صفحة هبوط وحدة لفكرة أو عرض. سريع، مرتّب، ومعمول أوّل شي للموبايل.</p>
-          <ul class="tags" aria-label="بيشمل"><li>صفحة هبوط</li><li>منيو رقمي</li><li>زر واتساب</li></ul>
+          <h3 data-i18n="o1Title">Web siteleri ve sayfalar</h3>
+          <p data-i18n="o1Text">Restoranınız veya kafeniz için eksiksiz bir site ya da bir fikir veya kampanya için tek bir açılış sayfası. Hızlı, düzenli ve önce mobil için tasarlanmış.</p>
+          <ul class="tags" data-i18n-attr="aria-label:tagsLabel" aria-label="İçerik"><li data-i18n="o1t1">Açılış sayfası</li><li data-i18n="o1t2">Dijital menü</li><li data-i18n="o1t3">WhatsApp butonu</li></ul>
         </li>
         <li class="offer-item reveal">
           <span class="offer-icon" aria-hidden="true"><svg><use href="#i-brand"/></svg></span>
-          <h3>شعار وهوية بصرية</h3>
-          <p>شعار وألوان وخطوط بتشبه مكانك، وبتضل نفسها من اللافتة على الباب للكوب للمنيو لصفحتك على النت.</p>
-          <ul class="tags" aria-label="بيشمل"><li>شعار</li><li>ألوان وخطوط</li><li>منيو ولافتة</li></ul>
+          <h3 data-i18n="o2Title">Logo ve görsel kimlik</h3>
+          <p data-i18n="o2Text">Mekânınıza benzeyen logo, renkler ve yazı tipleri. Kapıdaki tabeladan bardağa, menüden internetteki sayfanıza kadar hep aynı.</p>
+          <ul class="tags" data-i18n-attr="aria-label:tagsLabel" aria-label="İçerik"><li data-i18n="o2t1">Logo</li><li data-i18n="o2t2">Renk ve yazı tipi</li><li data-i18n="o2t3">Menü ve tabela</li></ul>
         </li>
         <li class="offer-item reveal">
           <span class="offer-icon" aria-hidden="true"><svg><use href="#i-ads"/></svg></span>
-          <h3>تصاميم إعلانية</h3>
-          <p>منشورات وإعلانات للعروض والأطباق الجديدة، بنفس هوية مكانك، جاهزة تنزّلها على حساباتك.</p>
-          <ul class="tags" aria-label="بيشمل"><li>سوشال ميديا</li><li>عروض</li><li>ستوري</li></ul>
+          <h3 data-i18n="o3Title">Reklam tasarımları</h3>
+          <p data-i18n="o3Text">Kampanyalar ve yeni lezzetler için gönderi ve reklamlar. Mekânınızın kimliğiyle, hesaplarınızda paylaşmaya hazır.</p>
+          <ul class="tags" data-i18n-attr="aria-label:tagsLabel" aria-label="İçerik"><li data-i18n="o3t1">Sosyal medya</li><li data-i18n="o3t2">Kampanyalar</li><li data-i18n="o3t3">Hikâye</li></ul>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- 3. كيف بنشتغل -->
+  <!-- 3. Process -->
   <section class="section process" id="process" aria-labelledby="process-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow reveal">كيف بنشتغل</p>
-        <h2 id="process-title" class="display reveal" style="--d:80ms">أربع خطوات، وإنت معنا بكل وحدة</h2>
+        <p class="eyebrow reveal" data-i18n="processEyebrow">Nasıl çalışırız</p>
+        <h2 id="process-title" class="display reveal" style="--d:80ms" data-i18n="processTitle">Dört adım, her birinde yanınızdayız</h2>
       </div>
       <ol class="steps">
         <li class="step reveal">
-          <h3>منسمع منك</h3>
-          <p>بتبعتلنا على واتساب، ومنفهم شو بيميّز مكانك ومين زبونك.</p>
+          <h3 data-i18n="s1Title">Sizi dinliyoruz</h3>
+          <p data-i18n="s1Text">WhatsApp'tan yazıyorsunuz. Mekânınızı farklı kılanı ve müşterinizin kim olduğunu anlıyoruz.</p>
         </li>
         <li class="step reveal" style="--d:80ms">
-          <h3>منرسم الفكرة</h3>
-          <p>منقترح الشكل والألوان وترتيب الصفحات، وما منبلّش قبل ما توافق.</p>
+          <h3 data-i18n="s2Title">Fikri çiziyoruz</h3>
+          <p data-i18n="s2Text">Görünümü, renkleri ve sayfa düzenini öneriyoruz. Siz onaylamadan başlamıyoruz.</p>
         </li>
         <li class="step reveal" style="--d:160ms">
-          <h3>منبني ومنراجع سوا</h3>
-          <p>بتشوف الشغل وهو عم يتبنى، ومنعدّل حسب ملاحظاتك.</p>
+          <h3 data-i18n="s3Title">Birlikte kurup gözden geçiriyoruz</h3>
+          <p data-i18n="s3Text">İşi oluşurken görüyorsunuz, notlarınıza göre düzenliyoruz.</p>
         </li>
         <li class="step reveal" style="--d:240ms">
-          <h3>منطلق</h3>
-          <p>الموقع بينزل أونلاين، جاهز تشاركه مع زبائنك.</p>
+          <h3 data-i18n="s4Title">Yayına alıyoruz</h3>
+          <p data-i18n="s4Text">Siteniz yayında, müşterilerinizle paylaşmaya hazır.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- 4. الزر الأخير -->
+  <!-- 4. Final CTA -->
   <section class="section cta" id="contact" aria-labelledby="cta-title">
     <svg class="rings" aria-hidden="true"><use href="#i-rings"/></svg>
     <div class="wrap">
       <div class="cta-inner">
-        <p class="eyebrow reveal">جاهز تفتح واجهتك؟</p>
-        <h2 id="cta-title" class="display reveal" style="--d:80ms">خلّينا نحكي عن مكانك</h2>
-        <p class="reveal" style="--d:160ms">احكيلنا عن مطعمك أو مقهاك أو فكرتك برسالة وحدة، ومنرجعلك بالخطوة الجاي.</p>
+        <p class="eyebrow reveal" data-i18n="ctaEyebrow">Vitrininizi açmaya hazır mısınız?</p>
+        <h2 id="cta-title" class="display reveal" style="--d:80ms" data-i18n="ctaTitle">Mekânınızı konuşalım</h2>
+        <p class="reveal" style="--d:160ms" data-i18n="ctaLead">Restoranınızı, kafenizi ya da fikrinizi tek bir mesajla anlatın. Bir sonraki adımla size dönelim.</p>
         <div class="hero-actions reveal" style="--d:240ms">
           <a class="btn btn-primary" href="https://wa.me/905526353785" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-chat"/></svg>ابدأ المحادثة على واتساب
+            <svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="ctaButton">WhatsApp'ta sohbete başlayın</span>
           </a>
           <a class="btn btn-quiet" href="https://instagram.com/atlas.dijital.tr" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-insta"/></svg>إنستغرام
+            <svg aria-hidden="true"><use href="#i-insta"/></svg><span data-i18n="ctaInsta">Instagram</span>
           </a>
         </div>
       </div>
@@ -424,13 +468,172 @@ img,svg{display:block}
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>© 2026 أطلس ديجيتال · استوديو ويب وهوية</span>
+    <span data-i18n="footer">© 2026 Atlas Dijital · Web ve marka stüdyosu</span>
     <a href="https://instagram.com/atlas.dijital.tr" target="_blank" rel="noopener" dir="ltr">@atlas.dijital.tr</a>
   </div>
 </footer>
 
 <script>
-// كشف ناعم لمرة وحدة: كل عنصر بيظهر أوّل ما يدخل الشاشة، وما بيرجع يختفي.
+/* ============ الترجمات: التركي مكتوب بالـ HTML نفسه وهو الأساسي ============ */
+var I18N = {
+  ar: {
+    title: 'أطلس ديجيتال — مواقع وهوية بصرية للمطاعم والمقاهي',
+    description: 'أطلس ديجيتال استوديو ويب وهوية بصرية. بنصمّم مواقع وشعارات وتصاميم إعلانية للمطاعم والمقاهي ولكل مين بدّه صفحة ويب، من الفكرة لحدّ ما ينزل الموقع.',
+    skip: 'انتقل للمحتوى',
+    brandLabel: 'أطلس ديجيتال، الصفحة الرئيسية',
+    brandName: 'أطلس ديجيتال',
+    brandSub: 'Atlas Dijital',
+    navLabel: 'القائمة الرئيسية',
+    navOffer: 'شو بنقدم',
+    navProcess: 'كيف بنشتغل',
+    navContact: 'تواصل',
+    headerWa: 'واتساب',
+    langLabel: 'اللغة',
+    heroEyebrow: 'استوديو ويب وهوية بصرية للمطاعم والمقاهي',
+    heroTitle: 'واجهة محلّك،<br><em>على شاشة كل زبون.</em>',
+    heroLead: 'زبونك بيدوّر عليك على الموبايل قبل ما يوصل الباب. بنصمّملك موقع وهوية بيعرّفوا بمكانك ومنيوك، وبيوصّلوه فيك بكبسة زر.',
+    heroCta: 'احكِ معنا على واتساب',
+    heroSecondary: 'شو بنقدم',
+    ticketLabel: 'مثال على طلب موقع لمطعم أو مقهى',
+    ticketHead: 'طلب جديد',
+    ticketMeta: 'الطاولة: مشروعك · طلب نموذجي',
+    ticket1: 'صفحة رئيسية بتعرّف بالمكان',
+    ticket2: 'منيو واضح على الموبايل',
+    ticket3: 'زر واتساب للحجز والطلب',
+    ticket4: 'موقعك على الخريطة',
+    ticket5: 'شعار وألوان خاصّة فيك',
+    ticketFoot: '<b>ملاحظة:</b> من الفكرة لحدّ ما ينزل الموقع، كلّه من عنّا.',
+    stamp: 'جاهز<br>للتقديم',
+    offerEyebrow: 'شو بنقدم',
+    offerTitle: 'كل اللي بيحتاجه مكانك ليبيّن أونلاين',
+    offerLead: 'تلات خدمات بتكمّل بعض، بتاخدها مع بعض أو كل وحدة لحالها.',
+    tagsLabel: 'بيشمل',
+    o1Title: 'مواقع وصفحات ويب',
+    o1Text: 'موقع كامل لمطعمك أو مقهاك، أو صفحة هبوط وحدة لفكرة أو عرض. سريع، مرتّب، ومعمول أوّل شي للموبايل.',
+    o1t1: 'صفحة هبوط', o1t2: 'منيو رقمي', o1t3: 'زر واتساب',
+    o2Title: 'شعار وهوية بصرية',
+    o2Text: 'شعار وألوان وخطوط بتشبه مكانك، وبتضل نفسها من اللافتة على الباب للكوب للمنيو لصفحتك على النت.',
+    o2t1: 'شعار', o2t2: 'ألوان وخطوط', o2t3: 'منيو ولافتة',
+    o3Title: 'تصاميم إعلانية',
+    o3Text: 'منشورات وإعلانات للعروض والأطباق الجديدة، بنفس هوية مكانك، جاهزة تنزّلها على حساباتك.',
+    o3t1: 'سوشال ميديا', o3t2: 'عروض', o3t3: 'ستوري',
+    processEyebrow: 'كيف بنشتغل',
+    processTitle: 'أربع خطوات، وإنت معنا بكل وحدة',
+    s1Title: 'منسمع منك', s1Text: 'بتبعتلنا على واتساب، ومنفهم شو بيميّز مكانك ومين زبونك.',
+    s2Title: 'منرسم الفكرة', s2Text: 'منقترح الشكل والألوان وترتيب الصفحات، وما منبلّش قبل ما توافق.',
+    s3Title: 'منبني ومنراجع سوا', s3Text: 'بتشوف الشغل وهو عم يتبنى، ومنعدّل حسب ملاحظاتك.',
+    s4Title: 'منطلق', s4Text: 'الموقع بينزل أونلاين، جاهز تشاركه مع زبائنك.',
+    ctaEyebrow: 'جاهز تفتح واجهتك؟',
+    ctaTitle: 'خلّينا نحكي عن مكانك',
+    ctaLead: 'احكيلنا عن مطعمك أو مقهاك أو فكرتك برسالة وحدة، ومنرجعلك بالخطوة الجاي.',
+    ctaButton: 'ابدأ المحادثة على واتساب',
+    ctaInsta: 'إنستغرام',
+    footer: '© 2026 أطلس ديجيتال · استوديو ويب وهوية'
+  },
+  en: {
+    title: 'Atlas Dijital — Websites and visual identity for restaurants and cafés',
+    description: 'Atlas Dijital is a web and brand studio. We design websites, logos and ad creatives for restaurants, cafés and anyone who needs a web page, from the first idea to a live site.',
+    skip: 'Skip to content',
+    brandLabel: 'Atlas Dijital, home',
+    brandName: 'Atlas Dijital',
+    brandSub: 'Web & Brand Studio',
+    navLabel: 'Main menu',
+    navOffer: 'What we do',
+    navProcess: 'How we work',
+    navContact: 'Contact',
+    langLabel: 'Language',
+    heroEyebrow: 'Web & brand studio for restaurants and cafés',
+    heroTitle: 'Your storefront,<br><em>on every guest’s screen.</em>',
+    heroLead: 'Guests look you up on their phone before they reach your door. We design a website and identity that present your place and your menu, and bring guests to you in one tap.',
+    heroCta: 'Message us on WhatsApp',
+    heroSecondary: 'What we do',
+    ticketLabel: 'Sample order for a restaurant or café website',
+    ticketHead: 'New order',
+    ticketMeta: 'Table: your project · sample order',
+    ticket1: 'A home page that introduces your place',
+    ticket2: 'A clear menu on mobile',
+    ticket3: 'WhatsApp button for bookings and orders',
+    ticket4: 'Your location on the map',
+    ticket5: 'A logo and colours of your own',
+    ticketFoot: '<b>Note:</b> From idea to live site, all handled by us.',
+    stamp: 'Ready<br>to serve',
+    offerEyebrow: 'What we do',
+    offerTitle: 'Everything your place needs to show up online',
+    offerLead: 'Three services that work together. Take them as a set or one at a time.',
+    tagsLabel: 'Includes',
+    o1Title: 'Websites & pages',
+    o1Text: 'A full website for your restaurant or café, or a single landing page for an idea or an offer. Fast, tidy and designed for mobile first.',
+    o1t1: 'Landing page', o1t2: 'Digital menu', o1t3: 'WhatsApp button',
+    o2Title: 'Logo & visual identity',
+    o2Text: 'A logo, colours and type that feel like your place, and stay the same from the sign on the door to the cup, the menu and your page online.',
+    o2t1: 'Logo', o2t2: 'Colour & type', o2t3: 'Menu & signage',
+    o3Title: 'Ad designs',
+    o3Text: 'Posts and ads for offers and new dishes, in your place’s identity, ready to share on your accounts.',
+    o3t1: 'Social media', o3t2: 'Offers', o3t3: 'Stories',
+    processEyebrow: 'How we work',
+    processTitle: 'Four steps, with you at every one',
+    s1Title: 'We listen', s1Text: 'You message us on WhatsApp, and we learn what makes your place different and who your guests are.',
+    s2Title: 'We sketch the idea', s2Text: 'We propose the look, the colours and the page layout, and we don’t start until you approve.',
+    s3Title: 'We build and review together', s3Text: 'You see the work as it takes shape, and we adjust it to your notes.',
+    s4Title: 'We launch', s4Text: 'Your site goes live, ready to share with your guests.',
+    ctaEyebrow: 'Ready to open your storefront?',
+    ctaTitle: 'Let’s talk about your place',
+    ctaLead: 'Tell us about your restaurant, café or idea in one message, and we’ll come back with the next step.',
+    ctaButton: 'Start the chat on WhatsApp',
+    ctaInsta: 'Instagram',
+    footer: '© 2026 Atlas Dijital · Web & brand studio'
+  }
+};
+
+(function(){
+  var root = document.documentElement;
+  var textEls = document.querySelectorAll('[data-i18n]');
+  var attrEls = document.querySelectorAll('[data-i18n-attr]');
+  var metaDesc = document.querySelector('meta[name="description"]');
+
+  // التركي = النص الأصلي بالصفحة
+  var tr = { title: document.title, description: metaDesc.content };
+  textEls.forEach(function(el){ tr[el.dataset.i18n] = el.innerHTML; });
+  attrEls.forEach(function(el){
+    var pair = el.dataset.i18nAttr.split(':');
+    tr[pair[1]] = el.getAttribute(pair[0]);
+  });
+  I18N.tr = tr;
+
+  function setLang(lang, save){
+    var dict = I18N[lang] || tr;
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = dict.title;
+    metaDesc.content = dict.description;
+    textEls.forEach(function(el){
+      var v = dict[el.dataset.i18n];
+      if (v != null) el.innerHTML = v;
+    });
+    attrEls.forEach(function(el){
+      var pair = el.dataset.i18nAttr.split(':');
+      if (dict[pair[1]] != null) el.setAttribute(pair[0], dict[pair[1]]);
+    });
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+    if (save) {
+      try {
+        localStorage.setItem('atlas-lang', lang);
+        var u = new URL(location.href);
+        if (lang === 'tr') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+        history.replaceState(null, '', u);
+      } catch (e) {}
+    }
+  }
+
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang, true); });
+  });
+  setLang(root.lang, false);
+})();
+
+/* كشف ناعم لمرة وحدة: كل عنصر بيظهر أوّل ما يدخل الشاشة، وما بيرجع يختفي */
 (function(){
   var els = document.querySelectorAll('.reveal');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
