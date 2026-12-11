@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أطلس ديجيتال — مواقع وهوية بصرية للمطاعم والمقاهي</title>
+<meta name="description" content="أطلس ديجيتال استوديو ويب وهوية بصرية. بنصمّم مواقع وشعارات وتصاميم إعلانية للمطاعم والمقاهي ولكل مين بدّه صفحة ويب، من الفكرة لحدّ ما ينزل الموقع.">
+<meta name="theme-color" content="#0B1426">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230B1426'/%3E%3Cpath d='M20 6l3.5 14L20 34l-3.5-14z' fill='%23D9AE45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============ Tokens ============ */
+:root{
+  /* Colour */
+  --navy-900:#0B1426;   /* الأزرق الغامق: الخلفية */
+  --navy-800:#111E36;
+  --navy-700:#1A2B4A;
+  --sky-300:#9CC3EE;    /* الأزرق الفاتح: نصوص ثانوية وخطوط */
+  --sky-200:#C9DEF5;
+  --paper:#F5F2EB;      /* الأبيض الخفيف */
+  --paper-ink:#5B6578;  /* نص ثانوي فوق الأبيض */
+  --gold:#D9AE45;       /* الذهبي: للأزرار المهمة فقط */
+  --gold-hover:#E6BF5C;
+  --line-dark:rgba(156,195,238,.16);
+  --line-light:rgba(11,20,38,.12);
+
+  /* Spacing: شبكة 8px */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px; --s6:48px;
+  --s8:64px; --s10:80px; --s12:96px; --s16:128px;
+
+  /* Type scale: كل ارتفاع سطر من مضاعفات 8 */
+  --t-sm:15px;  --l-sm:24px;
+  --t-md:18px;  --l-md:32px;
+  --t-lg:22px;  --l-lg:40px;
+  --t-xl:32px;  --l-xl:48px;
+  --t-2xl:40px; --l-2xl:64px;
+  --t-hero:44px;--l-hero:72px;
+
+  --font-display:"Amiri", "Times New Roman", serif;
+  --font-body:"IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  --radius:16px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --wrap:1200px;
+}
+@media (min-width:900px){
+  :root{
+    --t-xl:36px;  --l-xl:56px;
+    --t-2xl:52px; --l-2xl:80px;
+    --t-hero:72px;--l-hero:112px;
+  }
+}
+
+/* ============ Base ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--navy-900);
+  color:var(--paper);
+  font-family:var(--font-body);
+  font-size:var(--t-md);
+  line-height:var(--l-md);
+  letter-spacing:0;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+img,svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--s3)}
+@media (min-width:900px){.wrap{padding-inline:var(--s6)}}
+
+:focus-visible{outline:2px solid var(--sky-300);outline-offset:4px;border-radius:8px}
+.skip{position:absolute;inset-inline-start:var(--s2);top:-80px;padding:var(--s1) var(--s2);background:var(--paper);color:var(--navy-900);border-radius:8px;z-index:20}
+.skip:focus{top:var(--s2)}
+
+.display{font-family:var(--font-display);font-weight:700}
+.eyebrow{
+  display:flex;align-items:center;gap:var(--s2);
+  font-size:var(--t-sm);line-height:var(--l-sm);font-weight:500;color:var(--sky-300);
+}
+.eyebrow::before{content:"";width:var(--s4);height:1px;background:currentColor;opacity:.7}
+
+/* ============ Buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);
+  min-height:56px;padding:var(--s2) var(--s4);
+  border-radius:999px;border:1px solid transparent;
+  font-family:var(--font-body);font-size:var(--t-md);line-height:var(--l-sm);font-weight:600;
+  text-decoration:none;cursor:pointer;
+  transition:background-color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
+}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--gold);color:var(--navy-900)}
+.btn-primary:hover{background:var(--gold-hover);transform:translateY(-2px)}
+.btn-quiet{border-color:var(--line-dark);color:var(--paper)}
+.btn-quiet:hover{border-color:var(--sky-300)}
+.btn-sm{min-height:48px;padding:var(--s1) var(--s3);font-size:var(--t-sm)}
+
+/* ============ Header ============ */
+.site-header{position:absolute;inset-inline:0;top:0;z-index:10}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:var(--s12)}
+.brand{display:flex;align-items:center;gap:var(--s2);text-decoration:none}
+.brand-mark{width:40px;height:40px;color:var(--gold)}
+.brand-name{display:flex;flex-direction:column}
+.brand-name b{font-family:var(--font-display);font-size:var(--t-lg);line-height:var(--l-sm);font-weight:700}
+.brand-name span{font-size:13px;line-height:16px;color:var(--sky-300)}
+.nav{display:none;gap:var(--s4);align-items:center}
+.nav a{font-size:var(--t-sm);line-height:var(--l-sm);text-decoration:none;color:var(--sky-200);padding-block:var(--s1)}
+.nav a:hover{color:var(--paper)}
+@media (min-width:900px){.nav{display:flex}}
+
+/* ============ Hero ============ */
+.hero{
+  position:relative;overflow:hidden;
+  padding-top:calc(var(--s12) + var(--s6));
+  padding-bottom:var(--s12);
+  background:
+    radial-gradient(60% 70% at 20% 40%, rgba(156,195,238,.10), transparent 70%),
+    var(--navy-900);
+}
+.hero-grid{display:grid;gap:var(--s10);align-items:center}
+@media (min-width:900px){
+  .hero{padding-top:calc(var(--s12) + var(--s10));padding-bottom:var(--s16)}
+  .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8)}
+}
+.hero h1{
+  margin-top:var(--s3);
+  font-size:var(--t-hero);line-height:var(--l-hero);
+}
+.hero h1 em{font-style:normal;color:var(--sky-300)}
+.hero .lead{
+  margin-top:var(--s3);max-width:34em;
+  color:var(--sky-200);
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
+@media (max-width:599px){.hero-actions .btn{flex:1 1 100%}}
+.hero-note{margin-top:var(--s3);font-size:var(--t-sm);line-height:var(--l-sm);color:var(--sky-300)}
+
+/* التذكرة: طلب نموذجي */
+.ticket-stage{position:relative;display:flex;justify-content:center;padding-block:var(--s3)}
+.rings{position:absolute;inset:50% auto auto 50%;width:560px;height:560px;transform:translate(-50%,-50%);color:var(--sky-300);opacity:.22;pointer-events:none}
+.ticket-wrap{position:relative;width:100%;max-width:368px;transform:rotate(-2deg)}
+.ticket{
+  position:relative;
+  background:var(--paper);color:var(--navy-900);
+  padding:var(--s4) var(--s4) var(--s5);
+  border-radius:var(--s1) var(--s1) 0 0;
+  filter:drop-shadow(0 24px 32px rgba(0,0,0,.45));
+  /* حافة سفلية مسنّنة مثل ورق الطابعة */
+  -webkit-mask:
+    radial-gradient(8px at 50% 100%, transparent 98%, #000) 0 0/16px 100%;
+          mask:
+    radial-gradient(8px at 50% 100%, transparent 98%, #000) 0 0/16px 100%;
+}
+.ticket-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2)}
+.ticket-head b{font-family:var(--font-display);font-size:var(--t-lg);line-height:var(--l-sm)}
+.ticket-head span{font-size:var(--t-sm);line-height:var(--l-sm);color:var(--paper-ink)}
+.ticket-meta{margin-top:var(--s1);font-size:var(--t-sm);line-height:var(--l-sm);color:var(--paper-ink)}
+.ticket hr{border:0;border-top:2px dashed var(--line-light);margin:var(--s3) 0}
+.ticket li{display:flex;gap:var(--s2);align-items:flex-start;font-size:var(--t-md);line-height:var(--l-md)}
+.ticket li + li{margin-top:var(--s1)}
+.ticket li svg{width:20px;height:20px;margin-top:6px;flex:none;color:var(--navy-700)}
+.ticket-foot{font-size:var(--t-sm);line-height:var(--l-sm);color:var(--paper-ink)}
+.ticket-foot b{color:var(--navy-900);font-weight:600}
+.stamp{
+  position:absolute;inset-inline-end:-32px;top:-40px;
+  width:112px;height:112px;border-radius:50%;
+  display:grid;place-items:center;text-align:center;
+  border:2px solid var(--gold);color:#9A7418;background:rgba(245,242,235,.92);
+  font-family:var(--font-display);font-weight:700;font-size:var(--t-md);line-height:var(--l-sm);
+  transform:rotate(12deg);
+}
+.stamp::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(217,174,69,.6)}
+@media (max-width:899px){
+  .rings{width:440px;height:440px}
+  .stamp{inset-inline-end:-8px;top:-40px;width:96px;height:96px;font-size:var(--t-sm)}
+}
+
+/* ============ Sections ============ */
+.section{padding-block:var(--s12)}
+@media (min-width:900px){.section{padding-block:var(--s16)}}
+.section-head{display:grid;gap:var(--s2);max-width:640px}
+.section-head h2{font-size:var(--t-2xl);line-height:var(--l-2xl)}
+.section-head p{color:var(--sky-200)}
+
+/* شو بنقدم */
+.offer{background:var(--paper);color:var(--navy-900)}
+.offer .eyebrow{color:var(--navy-700)}
+.offer .section-head p{color:var(--paper-ink)}
+.offer-list{margin-top:var(--s8);border-top:1px solid var(--line-light)}
+.offer-item{
+  display:grid;gap:var(--s2) var(--s2);grid-template-columns:var(--s6) minmax(0,1fr);align-items:center;
+  padding-block:var(--s5);border-bottom:1px solid var(--line-light);
+}
+@media (min-width:900px){
+  .offer-item{grid-template-columns:var(--s8) minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:var(--s4);align-items:start;padding-block:var(--s6)}
+}
+@media (max-width:899px){.offer-item p,.offer-item .tags{grid-column:1 / -1}}
+.offer-icon{width:var(--s6);height:var(--s6);border-radius:50%;display:grid;place-items:center;background:var(--navy-900);color:var(--sky-300)}
+.offer-icon svg{width:24px;height:24px}
+.offer-item h3{font-family:var(--font-display);font-weight:700;font-size:var(--t-xl);line-height:var(--l-xl)}
+.offer-item p{color:var(--paper-ink)}
+.tags{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.tags li{
+  font-size:var(--t-sm);line-height:var(--l-sm);
+  padding:var(--s1) var(--s2);border-radius:999px;
+  border:1px solid var(--line-light);color:var(--navy-700);background:#fff;
+}
+@media (min-width:900px){.tags{justify-content:flex-start;padding-top:var(--s1)}}
+
+/* كيف بنشتغل */
+.process{background:var(--navy-800)}
+.steps{margin-top:var(--s8);display:grid;gap:var(--s5);counter-reset:step}
+@media (min-width:900px){
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+}
+.step{position:relative;padding-inline-start:var(--s8)}
+.step::after{content:"";position:absolute;inset-inline-start:23px;top:var(--s6);bottom:calc(-1 * var(--s5));width:1px;background:var(--line-dark)}
+.step:last-child::after{display:none}
+@media (min-width:900px){
+  .step{padding-inline-start:0;padding-top:var(--s4);border-top:1px solid var(--line-dark)}
+  .step::after{display:none}
+}
+.step::before{
+  counter-increment:step;content:counter(step, arabic-indic);
+  position:absolute;top:0;inset-inline-start:0;
+  width:var(--s6);height:var(--s6);border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--navy-800);border:1px solid var(--sky-300);color:var(--sky-200);
+  font-family:var(--font-display);font-size:var(--t-lg);line-height:1;
+}
+.step h3{margin-top:var(--s1);font-family:var(--font-display);font-weight:700;font-size:var(--t-lg);line-height:var(--l-lg)}
+.step p{margin-top:var(--s1);color:var(--sky-200)}
+
+@media (min-width:900px){
+  .step::before{top:-24px}
+  .step h3{margin-top:var(--s3)}
+}
+
+/* الزر الأخير */
+.cta{position:relative;overflow:hidden;text-align:center}
+.cta .rings{opacity:.14;width:720px;height:720px}
+.cta-inner{position:relative;display:grid;justify-items:center;gap:var(--s3);max-width:720px;margin-inline:auto}
+.cta h2{font-size:var(--t-2xl);line-height:var(--l-2xl)}
+.cta p{color:var(--sky-200)}
+.cta .hero-actions{justify-content:center;margin-top:var(--s2)}
+
+.site-footer{border-top:1px solid var(--line-dark)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);padding-block:var(--s4);font-size:var(--t-sm);line-height:var(--l-sm);color:var(--sky-300)}
+.site-footer a{text-decoration:none}
+.site-footer a:hover{color:var(--paper)}
+
+/* ============ حركة ناعمة مرة وحدة مع الـ scroll ============ */
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease), transform .8s var(--ease);transition-delay:var(--d,0ms)}
+  .js .reveal.is-in{opacity:1;transform:none}
+  .js .ticket-wrap.reveal{transform:rotate(-2deg) translateY(24px)}
+  .js .ticket-wrap.reveal.is-in{transform:rotate(-2deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">انتقل للمحتوى</a>
+
+<!-- رموز SVG مشتركة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.6 19L4 19.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7 13h6M7 16h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-brand" viewBox="0 0 24 24"><path d="M12 3l2.6 5.5L20.5 9l-4.3 4.1 1 5.9L12 16.3 6.8 19l1-5.9L3.5 9l5.9-.5L12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ads" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-rings" viewBox="0 0 200 200"><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="98" stroke-width=".5"/><circle cx="100" cy="100" r="80" stroke-width=".5" stroke-dasharray="1 3"/><circle cx="100" cy="100" r="60" stroke-width=".5"/><path d="M100 0v200M0 100h200" stroke-width=".3"/><path d="M29 29l142 142M171 29L29 171" stroke-width=".3" stroke-dasharray="2 4"/></g></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="أطلس ديجيتال، الصفحة الرئيسية">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 6l3.5 14L20 34l-3.5-14z" fill="currentColor"/><circle cx="20" cy="20" r="2" fill="#0B1426"/></svg>
+      <span class="brand-name"><b>أطلس ديجيتال</b><span lang="tr" dir="ltr">Atlas Dijital</span></span>
+    </a>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <a href="#offer">شو بنقدم</a>
+      <a href="#process">كيف بنشتغل</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <a class="btn btn-quiet btn-sm" href="https://wa.me/905526353785" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-chat"/></svg>واتساب
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow reveal">استوديو ويب وهوية بصرية للمطاعم والمقاهي</p>
+        <h1 id="hero-title" class="display reveal" style="--d:80ms">واجهة محلّك،<br><em>على شاشة كل زبون.</em></h1>
+        <p class="lead reveal" style="--d:160ms">زبونك بيدوّر عليك على الموبايل قبل ما يوصل الباب. بنصمّملك موقع وهوية بيعرّفوا بمكانك ومنيوك، وبيوصّلوه فيك بكبسة زر.</p>
+        <div class="hero-actions reveal" style="--d:240ms">
+          <a class="btn btn-primary" href="https://wa.me/905526353785" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-chat"/></svg>احكِ معنا على واتساب
+          </a>
+          <a class="btn btn-quiet" href="#offer">شو بنقدم</a>
+        </div>
+      </div>
+
+      <div class="ticket-stage" aria-label="مثال على طلب موقع لمطعم أو مقهى">
+        <svg class="rings" aria-hidden="true"><use href="#i-rings"/></svg>
+        <div class="ticket-wrap reveal" style="--d:200ms">
+        <article class="ticket">
+          <div class="ticket-head"><b>طلب جديد</b></div>
+          <p class="ticket-meta">الطاولة: مشروعك · طلب نموذجي</p>
+          <hr>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>صفحة رئيسية بتعرّف بالمكان</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>منيو واضح على الموبايل</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>زر واتساب للحجز والطلب</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>موقعك على الخريطة</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>شعار وألوان خاصّة فيك</li>
+          </ul>
+          <hr>
+          <p class="ticket-foot"><b>ملاحظة:</b> من الفكرة لحدّ ما ينزل الموقع، كلّه من عنّا.</p>
+        </article>
+        <div class="stamp" aria-hidden="true">جاهز<br>للتقديم</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. شو بنقدم -->
+  <section class="section offer" id="offer" aria-labelledby="offer-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal">شو بنقدم</p>
+        <h2 id="offer-title" class="display reveal" style="--d:80ms">كل اللي بيحتاجه مكانك ليبيّن أونلاين</h2>
+        <p class="reveal" style="--d:160ms">تلات خدمات بتكمّل بعض، بتاخدها مع بعض أو كل وحدة لحالها.</p>
+      </div>
+
+      <ol class="offer-list">
+        <li class="offer-item reveal">
+          <span class="offer-icon" aria-hidden="true"><svg><use href="#i-web"/></svg></span>
+          <h3>مواقع وصفحات ويب</h3>
+          <p>موقع كامل لمطعمك أو مقهاك، أو صفحة هبوط وحدة لفكرة أو عرض. سريع، مرتّب، ومعمول أوّل شي للموبايل.</p>
+          <ul class="tags" aria-label="بيشمل"><li>صفحة هبوط</li><li>منيو رقمي</li><li>زر واتساب</li></ul>
+        </li>
+        <li class="offer-item reveal">
+          <span class="offer-icon" aria-hidden="true"><svg><use href="#i-brand"/></svg></span>
+          <h3>شعار وهوية بصرية</h3>
+          <p>شعار وألوان وخطوط بتشبه مكانك، وبتضل نفسها من اللافتة على الباب للكوب للمنيو لصفحتك على النت.</p>
+          <ul class="tags" aria-label="بيشمل"><li>شعار</li><li>ألوان وخطوط</li><li>منيو ولافتة</li></ul>
+        </li>
+        <li class="offer-item reveal">
+          <span class="offer-icon" aria-hidden="true"><svg><use href="#i-ads"/></svg></span>
+          <h3>تصاميم إعلانية</h3>
+          <p>منشورات وإعلانات للعروض والأطباق الجديدة، بنفس هوية مكانك، جاهزة تنزّلها على حساباتك.</p>
+          <ul class="tags" aria-label="بيشمل"><li>سوشال ميديا</li><li>عروض</li><li>ستوري</li></ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. كيف بنشتغل -->
+  <section class="section process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal">كيف بنشتغل</p>
+        <h2 id="process-title" class="display reveal" style="--d:80ms">أربع خطوات، وإنت معنا بكل وحدة</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <h3>منسمع منك</h3>
+          <p>بتبعتلنا على واتساب، ومنفهم شو بيميّز مكانك ومين زبونك.</p>
+        </li>
+        <li class="step reveal" style="--d:80ms">
+          <h3>منرسم الفكرة</h3>
+          <p>منقترح الشكل والألوان وترتيب الصفحات، وما منبلّش قبل ما توافق.</p>
+        </li>
+        <li class="step reveal" style="--d:160ms">
+          <h3>منبني ومنراجع سوا</h3>
+          <p>بتشوف الشغل وهو عم يتبنى، ومنعدّل حسب ملاحظاتك.</p>
+        </li>
+        <li class="step reveal" style="--d:240ms">
+          <h3>منطلق</h3>
+          <p>الموقع بينزل أونلاين، جاهز تشاركه مع زبائنك.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. الزر الأخير -->
+  <section class="section cta" id="contact" aria-labelledby="cta-title">
+    <svg class="rings" aria-hidden="true"><use href="#i-rings"/></svg>
+    <div class="wrap">
+      <div class="cta-inner">
+        <p class="eyebrow reveal">جاهز تفتح واجهتك؟</p>
+        <h2 id="cta-title" class="display reveal" style="--d:80ms">خلّينا نحكي عن مكانك</h2>
+        <p class="reveal" style="--d:160ms">احكيلنا عن مطعمك أو مقهاك أو فكرتك برسالة وحدة، ومنرجعلك بالخطوة الجاي.</p>
+        <div class="hero-actions reveal" style="--d:240ms">
+          <a class="btn btn-primary" href="https://wa.me/905526353785" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-chat"/></svg>ابدأ المحادثة على واتساب
+          </a>
+          <a class="btn btn-quiet" href="https://instagram.com/atlas.dijital.tr" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-insta"/></svg>إنستغرام
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 أطلس ديجيتال · استوديو ويب وهوية</span>
+    <a href="https://instagram.com/atlas.dijital.tr" target="_blank" rel="noopener" dir="ltr">@atlas.dijital.tr</a>
+  </div>
+</footer>
+
+<script>
+// كشف ناعم لمرة وحدة: كل عنصر بيظهر أوّل ما يدخل الشاشة، وما بيرجع يختفي.
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
