@@ -1,0 +1,16 @@
+{
+  "id": "/yonetim",
+  "name": "إدارة اللمّة",
+  "short_name": "إدارة اللمّة",
+  "description": "اللمّة الحلوة · Yönetim",
+  "start_url": "/yonetim",
+  "scope": "/yonetim",
+  "display": "browser",
+  "background_color": "#0f1c4d",
+  "theme_color": "#0f1c4d",
+  "icons": [
+    { "src": "/img/yon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/yon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/yon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
