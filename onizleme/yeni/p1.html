@@ -1,5 +1,6 @@
 <!doctype html><meta charset=utf-8><style>body{margin:0;background:#888;display:flex;gap:10px;flex-wrap:wrap}div{overflow:hidden;position:relative}iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}</style>
-<div aria-hidden=true style='width:calc(1440px*.64);height:calc(1500px*.64)'><iframe src='ozet-pc.html' style='width:1440px;height:1500px;transform:scale(.64)'></iframe></div>
-<div aria-hidden=true style='width:calc(1440px*.64);height:calc(1500px*.64)'><iframe src='simdi-pc.html' style='width:1440px;height:1500px;transform:scale(.64)'></iframe></div>
-<div aria-hidden=true style='width:calc(1440px*.64);height:calc(1500px*.64)'><iframe src='oyun-pc.html' style='width:1440px;height:1500px;transform:scale(.64)'></iframe></div>
-<div aria-hidden=true style='width:calc(1440px*.64);height:calc(1500px*.64)'><iframe src='kisi-pc.html' style='width:1440px;height:1500px;transform:scale(.64)'></iframe></div>
+<div aria-hidden=true style='width:calc(1440px*.64);height:calc(1500px*.64)'><iframe data-s='ozet-pc.html' style='width:1440px;height:1500px;transform:scale(.64)'></iframe></div>
+<div aria-hidden=true style='width:calc(1440px*.64);height:calc(1500px*.64)'><iframe data-s='simdi-pc.html' style='width:1440px;height:1500px;transform:scale(.64)'></iframe></div>
+<div aria-hidden=true style='width:calc(1440px*.64);height:calc(1500px*.64)'><iframe data-s='oyun-pc.html' style='width:1440px;height:1500px;transform:scale(.64)'></iframe></div>
+<div aria-hidden=true style='width:calc(1440px*.64);height:calc(1500px*.64)'><iframe data-s='kisi-pc.html' style='width:1440px;height:1500px;transform:scale(.64)'></iframe></div>
+<script>setTimeout(()=>document.querySelectorAll("iframe").forEach(f=>f.src=f.dataset.s),2500)</script>
